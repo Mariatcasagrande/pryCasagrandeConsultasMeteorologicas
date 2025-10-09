@@ -1,0 +1,110 @@
+INSERT INTO meteorologia (fecha, provincia, localidad, temp_min, temp_max) VALUES
+-- Día 1
+('2025-10-09', 'Córdoba', 'Capital', 13.0, 27.0),
+('2025-10-09', 'Córdoba', 'Carlos Paz', 11.5, 25.5),
+('2025-10-09', 'Córdoba', 'Río Cuarto', 10.0, 24.0),
+('2025-10-09', 'Tucumán', 'Capital', 17.0, 30.0),
+('2025-10-09', 'Tucumán', 'Monteros', 16.0, 29.0),
+('2025-10-09', 'Tucumán', 'Tafí del Valle', 8.0, 20.0),
+('2025-10-09', 'Salta', 'Capital', 14.0, 27.5),
+('2025-10-09', 'La Pampa', 'Santa Rosa', 9.0, 22.5),
+('2025-10-09', 'Mendoza', 'Capital', 11.0, 24.5),
+
+-- Día 2
+('2025-10-10', 'Córdoba', 'Capital', 12.5, 26.5),
+('2025-10-10', 'Córdoba', 'Carlos Paz', 11.0, 25.0),
+('2025-10-10', 'Córdoba', 'Río Cuarto', 9.5, 23.5),
+('2025-10-10', 'Tucumán', 'Capital', 16.5, 29.5),
+('2025-10-10', 'Tucumán', 'Monteros', 15.5, 28.5),
+('2025-10-10', 'Tucumán', 'Tafí del Valle', 7.5, 19.5),
+('2025-10-10', 'Salta', 'Capital', 13.5, 27.0),
+('2025-10-10', 'La Pampa', 'Santa Rosa', 8.5, 22.0),
+('2025-10-10', 'Mendoza', 'Capital', 10.5, 24.0),
+
+-- Día 3
+('2025-10-11', 'Córdoba', 'Capital', 13.5, 28.0),
+('2025-10-11', 'Córdoba', 'Carlos Paz', 12.0, 26.0),
+('2025-10-11', 'Córdoba', 'Río Cuarto', 10.5, 24.5),
+('2025-10-11', 'Tucumán', 'Capital', 17.5, 30.5),
+('2025-10-11', 'Tucumán', 'Monteros', 16.5, 29.5),
+('2025-10-11', 'Tucumán', 'Tafí del Valle', 8.5, 20.5),
+('2025-10-11', 'Salta', 'Capital', 14.5, 28.0),
+('2025-10-11', 'La Pampa', 'Santa Rosa', 9.5, 23.0),
+('2025-10-11', 'Mendoza', 'Capital', 11.5, 25.0),
+
+-- Día 4
+('2025-10-12', 'Córdoba', 'Capital', 14.0, 28.5),
+('2025-10-12', 'Córdoba', 'Carlos Paz', 12.5, 26.5),
+('2025-10-12', 'Córdoba', 'Río Cuarto', 11.0, 25.0),
+('2025-10-12', 'Tucumán', 'Capital', 18.0, 31.0),
+('2025-10-12', 'Tucumán', 'Monteros', 17.0, 30.0),
+('2025-10-12', 'Tucumán', 'Tafí del Valle', 9.0, 21.0),
+('2025-10-12', 'Salta', 'Capital', 15.0, 28.5),
+('2025-10-12', 'La Pampa', 'Santa Rosa', 10.0, 23.5),
+('2025-10-12', 'Mendoza', 'Capital', 12.0, 25.5),
+
+-- Día 5
+('2025-10-13', 'Córdoba', 'Capital', 14.5, 29.0),
+('2025-10-13', 'Córdoba', 'Carlos Paz', 13.0, 27.0),
+('2025-10-13', 'Córdoba', 'Río Cuarto', 11.5, 25.5),
+('2025-10-13', 'Tucumán', 'Capital', 18.5, 31.5),
+('2025-10-13', 'Tucumán', 'Monteros', 17.5, 30.5),
+('2025-10-13', 'Tucumán', 'Tafí del Valle', 9.5, 21.5),
+('2025-10-13', 'Salta', 'Capital', 15.5, 29.0),
+('2025-10-13', 'La Pampa', 'Santa Rosa', 10.5, 24.0),
+('2025-10-13', 'Mendoza', 'Capital', 12.5, 26.0),
+
+-- Día 6
+('2025-10-14', 'Córdoba', 'Capital', 15.0, 29.5),
+('2025-10-14', 'Córdoba', 'Carlos Paz', 13.5, 27.5),
+('2025-10-14', 'Córdoba', 'Río Cuarto', 12.0, 26.0),
+('2025-10-14', 'Tucumán', 'Capital', 19.0, 32.0),
+('2025-10-14', 'Tucumán', 'Monteros', 18.0, 31.0),
+('2025-10-14', 'Tucumán', 'Tafí del Valle', 10.0, 22.0),
+('2025-10-14', 'Salta', 'Capital', 16.0, 29.5),
+('2025-10-14', 'La Pampa', 'Santa Rosa', 11.0, 24.5),
+('2025-10-14', 'Mendoza', 'Capital', 13.0, 26.5),
+
+-- Día 7
+('2025-10-15', 'Córdoba', 'Capital', 14.0, 28.0),
+('2025-10-15', 'Córdoba', 'Carlos Paz', 12.5, 26.0),
+('2025-10-15', 'Córdoba', 'Río Cuarto', 11.0, 24.5),
+('2025-10-15', 'Tucumán', 'Capital', 17.5, 30.0),
+('2025-10-15', 'Tucumán', 'Monteros', 16.5, 29.0),
+('2025-10-15', 'Tucumán', 'Tafí del Valle', 9.0, 20.5),
+('2025-10-15', 'Salta', 'Capital', 15.0, 28.0),
+('2025-10-15', 'La Pampa', 'Santa Rosa', 10.0, 23.0),
+('2025-10-15', 'Mendoza', 'Capital', 11.5, 25.0),
+
+-- Día 8
+('2025-10-16', 'Córdoba', 'Capital', 13.5, 27.5),
+('2025-10-16', 'Córdoba', 'Carlos Paz', 12.0, 26.0),
+('2025-10-16', 'Córdoba', 'Río Cuarto', 10.5, 24.0),
+('2025-10-16', 'Tucumán', 'Capital', 17.0, 29.5),
+('2025-10-16', 'Tucumán', 'Monteros', 16.0, 28.5),
+('2025-10-16', 'Tucumán', 'Tafí del Valle', 8.5, 20.0),
+('2025-10-16', 'Salta', 'Capital', 14.5, 27.5),
+('2025-10-16', 'La Pampa', 'Santa Rosa', 9.5, 22.5),
+('2025-10-16', 'Mendoza', 'Capital', 11.0, 24.5),
+
+-- Día 9
+('2025-10-17', 'Córdoba', 'Capital', 13.0, 27.0),
+('2025-10-17', 'Córdoba', 'Carlos Paz', 11.5, 25.5),
+('2025-10-17', 'Córdoba', 'Río Cuarto', 10.0, 24.0),
+('2025-10-17', 'Tucumán', 'Capital', 16.5, 29.0),
+('2025-10-17', 'Tucumán', 'Monteros', 15.5, 28.0),
+('2025-10-17', 'Tucumán', 'Tafí del Valle', 8.0, 19.5),
+('2025-10-17', 'Salta', 'Capital', 14.0, 27.0),
+('2025-10-17', 'La Pampa', 'Santa Rosa', 9.0, 22.0),
+('2025-10-17', 'Mendoza', 'Capital', 10.5, 24.0),
+
+-- Día 10
+('2025-10-18', 'Córdoba', 'Capital', 12.5, 26.5),
+('2025-10-18', 'Córdoba', 'Carlos Paz', 11.0, 25.0),
+('2025-10-18', 'Córdoba', 'Río Cuarto', 9.5, 23.5),
+('2025-10-18', 'Tucumán', 'Capital', 16.0, 28.5),
+('2025-10-18', 'Tucumán', 'Monteros', 15.0, 27.5),
+('2025-10-18', 'Tucumán', 'Tafí del Valle', 7.5, 19.0),
+('2025-10-18', 'Salta', 'Capital', 13.5, 26.5),
+('2025-10-18', 'La Pampa', 'Santa Rosa', 8.5, 21.5),
+('2025-10-18', 'Mendoza', 'Capital', 10.0, 23.5);
