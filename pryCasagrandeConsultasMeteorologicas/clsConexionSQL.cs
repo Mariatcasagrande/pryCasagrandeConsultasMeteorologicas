@@ -16,113 +16,123 @@ namespace pryCasagrandeGestionInventario
 {
     internal class clsConexionBDSQL
     {
-        //cadena de conexion
-        //string cadenaConexion = "Server=localhost;Database=gestion;Trusted_Connection=True;";
         string cadenaConexion = "Server=(localdb)\\MSSQLLocalDB;Database=meteorologia;Trusted_Connection=True;";
-        //string cadenaConexion = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=C:\\Users\\Alumno\\source\\repos\\pryCasagrandeGestionDeInventario2\\pryCasagrandeGestionDeInventario\\BasedeDatos\\dbGestionInventario1.accdb";
-        //conector
-        SqlConnection coneccionBaseDatos;
-        //OleDbConnection coneccionBaseDatos;
-        //comando
+        SqlConnection conexionBaseDatos;
         SqlCommand comandoBaseDatos;
-        //OleDbCommand comandoBaseDatos;
-
         SqlDataReader lectorDataReader;
-
-        public string nombreBaseDeDatos;
 
         public void ConectarBD()
         {
             try
             {
-                coneccionBaseDatos = new SqlConnection(cadenaConexion);
-                //coneccionBaseDatos = new OleDbConnection(cadenaConexion);
-
-                nombreBaseDeDatos = coneccionBaseDatos.DataSource;
-
-                coneccionBaseDatos.Open();
-
-                //MessageBox.Show("Conectado a " + nombreBaseDeDatos);
+                conexionBaseDatos = new SqlConnection(cadenaConexion);
+                conexionBaseDatos.Open();
             }
             catch (Exception error)
             {
-                MessageBox.Show("Tiene un errorcito - " + error.Message);
+                MessageBox.Show("Error al conectar con la base de datos: " + error.Message);
             }
-
         }
-        //public bool BuscarRegistroMeteorologico(DateTimePicker dateFecha, TreeView treeViewUbicaciones,ListView listViewTemperaturas)
-        //{
-        //    listViewTemperaturas.Items.Clear();
-        //    try
-        //    {
-        //        //Obtener los valores de los controles
-        //        //Obtener los valores de los controles
-        //        DateTime fechaSeleccionada = dateFecha.Value.Date;
 
-        //        // Lógica para determinar Provincia y Localidad
-        //        string localidadSeleccionada = null;
-        //        string provinciaSeleccionada = null;
+        public void BuscarRegistroMeteorologico(DateTimePicker dateFecha, TreeView treeViewUbicaciones, ListView listViewTemperaturas)
+        {
+            listViewTemperaturas.Items.Clear();
 
-        //        var nodoSeleccionado = treeViewUbicaciones.SelectedNode;
+            try 
+            { 
+                DateTime fechaSeleccionada = dateFecha.Value.Date;
+                string provinciaSeleccionada = null;
+                string localidadSeleccionada = null;
 
-        //        if (nodoSeleccionado != null)
-        //        {
-        //            // Si el nodo seleccionado tiene un padre (es una LOCALIDAD)
-        //            if (nodoSeleccionado.Parent != null)
-        //            {
-        //                localidadSeleccionada = nodoSeleccionado.Text;
-        //                provinciaSeleccionada = nodoSeleccionado.Parent.Text;
-        //            }
-        //            // Si el nodo seleccionado NO tiene padre (es una PROVINCIA o el nodo raíz)
-        //            else
-        //            {
-        //                // Asume que si no tiene padre, es la provincia que se quiere consultar.
-        //                // Verifica que no sea el nodo raíz "Provincias" si existe.
-        //                if (nodoSeleccionado.Text != "Provincias")
-        //                {
-        //                    provinciaSeleccionada = nodoSeleccionado.Text;
-        //                    // La localidad queda como NULL.
-        //                }
-        //            }
-        //            // Armar la consulta concatenando los valores 
-        //            string consulta = "SELECT temp_min, temp_max " +
-        //                          "FROM meteorologia " +
-        //                          "WHERE fecha = '" + fechaSeleccionada.ToString("yyyy-MM-dd") + "'" +
-        //                          " AND provincia = '" + provinciaSeleccionada + "'" +
-        //                          " AND localidad = '" + localidadSeleccionada + "'";
+                var nodoSeleccionado = treeViewUbicaciones.SelectedNode;
+                if (nodoSeleccionado == null) return;
 
-        //            // Ejecutar la consulta
-        //            comandoBaseDatos = new SqlCommand(consulta, coneccionBaseDatos);
-        //            lectorDataReader = comandoBaseDatos.ExecuteReader();
+                // Si el nodo seleccionado es el nodo de agrupación "Provincias" (el padre), ignorarlo.
+                if (nodoSeleccionado.Text.Equals("Provincias", StringComparison.OrdinalIgnoreCase)) return;       // .Equals() compara la cadena resultante con "Provincias"
+                                                                                                                  // Ignora si el usuario seleccionó "provincias"
+                                                                                                                  // Sale del método si la condición es verdadera (nodo "Provincias" seleccionado).
+                // Si tiene un abuelo, es una localidad (Ej: Capital -> Córdoba -> Provincias)
+                if (nodoSeleccionado.Parent != null && nodoSeleccionado.Parent.Parent != null)
+                {
+                    localidadSeleccionada = nodoSeleccionado.Text;
+                    provinciaSeleccionada = nodoSeleccionado.Parent.Text;
+                }
+                // Si tiene solo un padre, es una provincia (Ej: La Pampa -> Provincias)
+                else if (nodoSeleccionado.Parent != null && nodoSeleccionado.Parent.Text.Equals("Provincias", StringComparison.OrdinalIgnoreCase))
+                {
+                    provinciaSeleccionada = nodoSeleccionado.Text;
+                    localidadSeleccionada = null; // Buscamos localidad NULL o ''
+                }
+                else
+                {
+                    // Este caso puede ocurrir si tienes provincias directamente en la raíz (ej. Córdoba)
+                    provinciaSeleccionada = nodoSeleccionado.Text;
+                    localidadSeleccionada = null;
+                }
 
-        //            //Si encuentra un registro, mostrar los datos
-        //            if (lectorDataReader.Read())
-        //            {
-        //                string tempMin = lectorDataReader["temp_min"].ToString();
-        //                string tempMax = lectorDataReader["temp_max"].ToString();
+                // Formatear la fecha para SQL Server (formato 'YYYY-MM-DD')
+                string fechaSQL = fechaSeleccionada.ToString("yyyy-MM-dd");
 
-        //                listViewTemperaturas.Items.Add($"Temperatura Mínima: {tempMin}°C");
-        //                listViewTemperaturas.Items.Add($"Temperatura Máxima: {tempMax}°C");
+                // Iniciar la consulta, usando comillas simples para la fecha y provincia (asumiendo son VARCHAR o NVARCHAR)
+                string consulta = $"SELECT temp_min, temp_max FROM meteorologia WHERE fecha = '{fechaSQL}' AND provincia = '{provinciaSeleccionada}'";
+                // -Indica qué columnas obtener-- ^ ^--Indica la tabla --^^--Filtra por la FECHA seleccionada --^^--Filtra por la PROVINCIA seleccionada --^
 
+                if (!string.IsNullOrEmpty(localidadSeleccionada))
+                {
+                    // Concatenar la localidad
+                    consulta += $" AND localidad = '{localidadSeleccionada}'";
+                }
+                else
+                {
+                    // La lógica de NULL/VACÍO se mantiene
+                    consulta += " AND (localidad IS NULL OR localidad = '')";
+                }
 
-        //                lectorDataReader.Close();
-        //                return true;
-        //            }
-        //            else
-        //            {
-        //                MessageBox.Show("No se encontraron registros para esa fecha y ubicación.");
-        //                lectorDataReader.Close();
-        //                return false;
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show("Error al buscar el registro: " + ex.Message);
-        //        return false;
-        //    }
-        //}
+                // Declaramos los objetos fuera del try para que sean accesibles en el finally
 
+                try
+                {
+                    comandoBaseDatos = new SqlCommand(consulta, conexionBaseDatos);
+                    lectorDataReader = comandoBaseDatos.ExecuteReader();
+
+                    if (lectorDataReader.Read())
+                    {
+                        string tempMin = lectorDataReader["temp_min"].ToString();
+                        string tempMax = lectorDataReader["temp_max"].ToString();
+
+                        listViewTemperaturas.Items.Clear();
+                        listViewTemperaturas.Items.Add($"Temperatura mínima: {tempMin} °C");
+                        listViewTemperaturas.Items.Add($"Temperatura máxima: {tempMax} °C");
+                    }
+                    else
+                    {
+                        listViewTemperaturas.Items.Clear();
+                        listViewTemperaturas.Items.Add("No hay registros para esta fecha y ubicación.");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error durante la ejecución de la consulta: " + ex.Message);
+                }
+                finally
+                {
+                    // Se debe verificar que el objeto no sea nulo antes de intentar cerrarlo/disponerlo.
+                    if (lectorDataReader != null)
+                    {
+                        lectorDataReader.Close();
+                        lectorDataReader.Dispose();
+                    }
+                    if (comandoBaseDatos != null)
+                    {
+                        comandoBaseDatos.Dispose();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar el registro: " + ex.Message);
+            }
+        }
     }
 
 }

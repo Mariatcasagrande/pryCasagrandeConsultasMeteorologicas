@@ -13,6 +13,8 @@ namespace pryCasagrandeConsultasMeteorologicas
 {
     public partial class Inicio : Form
     {
+        clsConexionBDSQL clsConexionBD = new clsConexionBDSQL();
+
         public Inicio()
         {
             InitializeComponent();
@@ -20,15 +22,12 @@ namespace pryCasagrandeConsultasMeteorologicas
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            clsConexionBDSQL clsConexionBD = new clsConexionBDSQL();
             clsConexionBD.ConectarBD();
+
         }
 
-
-        private void btnConsultar_Click(object sender, EventArgs e)
+        private void treeViewUbicaciones_AfterSelect_1(object sender, TreeViewEventArgs e)
         {
-            clsConexionBDSQL clsConexionBD = new clsConexionBDSQL();
-            clsConexionBD.ConectarBD();
             clsConexionBD.BuscarRegistroMeteorologico(dateFecha, treeViewUbicaciones, listTemperaturas);
         }
     }
