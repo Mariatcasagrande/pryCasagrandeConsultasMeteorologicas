@@ -73,7 +73,7 @@
             this.statusStrip1.Location = new System.Drawing.Point(0, 424);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Padding = new System.Windows.Forms.Padding(1, 0, 13, 0);
-            this.statusStrip1.Size = new System.Drawing.Size(790, 26);
+            this.statusStrip1.Size = new System.Drawing.Size(763, 26);
             this.statusStrip1.TabIndex = 0;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -85,7 +85,9 @@
             // 
             // treeViewUbicaciones
             // 
-            this.treeViewUbicaciones.Location = new System.Drawing.Point(43, 119);
+            this.treeViewUbicaciones.BackColor = System.Drawing.Color.LightYellow;
+            this.treeViewUbicaciones.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.treeViewUbicaciones.Location = new System.Drawing.Point(48, 119);
             this.treeViewUbicaciones.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.treeViewUbicaciones.Name = "treeViewUbicaciones";
             treeNode1.Name = "Capital";
@@ -116,29 +118,33 @@
             treeNode13.Text = "Provincias";
             this.treeViewUbicaciones.Nodes.AddRange(new System.Windows.Forms.TreeNode[] {
             treeNode13});
-            this.treeViewUbicaciones.Size = new System.Drawing.Size(187, 269);
+            this.treeViewUbicaciones.Size = new System.Drawing.Size(215, 269);
             this.treeViewUbicaciones.TabIndex = 1;
             this.treeViewUbicaciones.AfterSelect += new System.Windows.Forms.TreeViewEventHandler(this.treeViewUbicaciones_AfterSelect_1);
             // 
             // dateFecha
             // 
+            this.dateFecha.CalendarFont = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dateFecha.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.dateFecha.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dateFecha.Location = new System.Drawing.Point(151, 41);
+            this.dateFecha.Location = new System.Drawing.Point(133, 41);
             this.dateFecha.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.dateFecha.MaxDate = new System.DateTime(2025, 10, 19, 0, 0, 0, 0);
             this.dateFecha.MinDate = new System.DateTime(2025, 10, 9, 0, 0, 0, 0);
             this.dateFecha.Name = "dateFecha";
-            this.dateFecha.Size = new System.Drawing.Size(111, 22);
+            this.dateFecha.Size = new System.Drawing.Size(160, 27);
             this.dateFecha.TabIndex = 2;
             this.dateFecha.Value = new System.DateTime(2025, 10, 9, 0, 0, 0, 0);
             // 
             // listTemperaturas
             // 
+            this.listTemperaturas.BackColor = System.Drawing.Color.LightYellow;
+            this.listTemperaturas.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.listTemperaturas.HideSelection = false;
-            this.listTemperaturas.Location = new System.Drawing.Point(280, 119);
+            this.listTemperaturas.Location = new System.Drawing.Point(301, 119);
             this.listTemperaturas.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.listTemperaturas.Name = "listTemperaturas";
-            this.listTemperaturas.Size = new System.Drawing.Size(455, 210);
+            this.listTemperaturas.Size = new System.Drawing.Size(436, 210);
             this.listTemperaturas.TabIndex = 3;
             this.listTemperaturas.UseCompatibleStateImageBehavior = false;
             this.listTemperaturas.View = System.Windows.Forms.View.Tile;
@@ -146,30 +152,30 @@
             // lblFecha
             // 
             this.lblFecha.AutoSize = true;
-            this.lblFecha.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFecha.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFecha.Location = new System.Drawing.Point(43, 41);
             this.lblFecha.Name = "lblFecha";
-            this.lblFecha.Size = new System.Drawing.Size(60, 20);
+            this.lblFecha.Size = new System.Drawing.Size(72, 25);
             this.lblFecha.TabIndex = 4;
             this.lblFecha.Text = "Fecha";
             // 
             // lblUbicacion
             // 
             this.lblUbicacion.AutoSize = true;
-            this.lblUbicacion.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblUbicacion.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUbicacion.Location = new System.Drawing.Point(43, 91);
             this.lblUbicacion.Name = "lblUbicacion";
-            this.lblUbicacion.Size = new System.Drawing.Size(112, 20);
+            this.lblUbicacion.Size = new System.Drawing.Size(130, 25);
             this.lblUbicacion.TabIndex = 5;
             this.lblUbicacion.Text = "Ubicaciones";
             // 
             // Temperaturas
             // 
             this.Temperaturas.AutoSize = true;
-            this.Temperaturas.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Temperaturas.Location = new System.Drawing.Point(277, 91);
+            this.Temperaturas.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Temperaturas.Location = new System.Drawing.Point(296, 91);
             this.Temperaturas.Name = "Temperaturas";
-            this.Temperaturas.Size = new System.Drawing.Size(125, 20);
+            this.Temperaturas.Size = new System.Drawing.Size(146, 25);
             this.Temperaturas.TabIndex = 6;
             this.Temperaturas.Text = "Temperaturas";
             // 
@@ -177,7 +183,8 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(790, 450);
+            this.BackColor = System.Drawing.Color.LightCyan;
+            this.ClientSize = new System.Drawing.Size(763, 450);
             this.Controls.Add(this.Temperaturas);
             this.Controls.Add(this.lblUbicacion);
             this.Controls.Add(this.lblFecha);

@@ -73,9 +73,9 @@ namespace pryCasagrandeGestionInventario
                 // Formatear la fecha para SQL Server (formato 'YYYY-MM-DD')
                 string fechaSQL = fechaSeleccionada.ToString("yyyy-MM-dd");
 
-                // Iniciar la consulta, usando comillas simples para la fecha y provincia (asumiendo son VARCHAR o NVARCHAR)
+                // Iniciar la consulta, usando comillas simples para la fecha y provincia
                 string consulta = $"SELECT temp_min, temp_max FROM meteorologia WHERE fecha = '{fechaSQL}' AND provincia = '{provinciaSeleccionada}'";
-                // -Indica qué columnas obtener-- ^ ^--Indica la tabla --^^--Filtra por la FECHA seleccionada --^^--Filtra por la PROVINCIA seleccionada --^
+                // -Indica qué columnas obtener indica la tabla Filtra por la FECHA seleccionada filtra por la PROVINCIA seleccionada 
 
                 if (!string.IsNullOrEmpty(localidadSeleccionada))
                 {
@@ -87,8 +87,6 @@ namespace pryCasagrandeGestionInventario
                     // La lógica de NULL/VACÍO se mantiene
                     consulta += " AND (localidad IS NULL OR localidad = '')";
                 }
-
-                // Declaramos los objetos fuera del try para que sean accesibles en el finally
 
                 try
                 {
